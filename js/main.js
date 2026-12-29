@@ -178,12 +178,13 @@
   }
   $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openSheet(b.dataset.open); }); });
   bg.addEventListener('click', function (e) { if (e.target === bg) closeSheet(); });
-  $('#csback').addEventListener('click', closeSheet);
-  $('#csnext').addEventListener('click', function () {
+  function goNext() {
     sheet.scrollTop = 0;
     fill(order[(order.indexOf(openId) + 1) % order.length]);
     setFull(false);
-  });
+  }
+  ['#csback', '#csback2'].forEach(function (s) { $(s).addEventListener('click', closeSheet); });
+  ['#csnext', '#csnext2'].forEach(function (s) { $(s).addEventListener('click', goNext); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bg.hidden) closeSheet(); });
 
   sheet.addEventListener('scroll', function () {
