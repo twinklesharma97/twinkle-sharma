@@ -153,7 +153,8 @@ section[id],footer[id]{scroll-margin-top:48px}
   .logo svg{width:130px;height:auto}
   .top-nav{gap:16px}
   .intro{margin-top:56px}
-  .intro h1{font-size:30px;line-height:38px}
+  .intro h1{font-size:clamp(22px,6.3vw,30px);line-height:1.28;text-wrap:balance}
+  .intro h1 br{display:none}
   .footer{margin-top:88px}
   .reach h2{font-size:36px;line-height:44px}
   .mail{font-size:18px;line-height:28px;gap:8px;text-underline-offset:6px;max-width:100%;overflow-wrap:anywhere}
@@ -177,3 +178,5 @@ section[id],footer[id]{scroll-margin-top:48px}
   .sidemenu .tick{display:none}
   #night{padding-bottom:0}
 }
+
+@media (max-width:719px){ .pgtrack{gap:16px} .pgslide{flex:0 0 min(440px,68vw)} .pgmedia{border-radius:16px} }

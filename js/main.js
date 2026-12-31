@@ -12,8 +12,7 @@
 
   var pgX = 0, pgRaf = 0, drag = null;
   function maxX() {
-    var n = $$('.pgslide', track).length, S = 440, G = 40;
-    return Math.max(0, n * S + (n - 1) * G - wrap.clientWidth);
+    return Math.max(0, track.scrollWidth - wrap.clientWidth);
   }
   function setX(x) { track.style.transform = 'translateX(' + (-x) + 'px)'; }
   function clampX() { pgX = Math.min(Math.max(pgX, 0), maxX()); setX(pgX); }
